@@ -1,0 +1,51 @@
+name: Refresh Cyber Incident Watch
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: incident-watch-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test parsing and check JavaScript
+        run: |
+          python3 -m unittest discover -s tests
+          node --check app.js
+      - name: Prepare static site and fetch public sources
+        run: |
+          mkdir -p _site/data
+          cp index.html app.js styles.css _site/
+          cp data/incidents.json _site/data/
+          if [ "${{ github.event_name }}" = push ]; then
+            python3 scripts/update_feed.py --output _site/data/snapshot.js || cp data/snapshot.js _site/data/snapshot.js
+          else
+            python3 scripts/update_feed.py --output _site/data/snapshot.js
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Source-linked cyber incidents and official defensive advisories.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Cyber Incident Watch</title><link rel="stylesheet" href="styles.css">
+<body><main><header><p class="eyebrow">OPEN SOURCE · CYBERSECURITY</p><h1>Cyber Incident Watch</h1><p class="about">A source-linked record of confirmed cyber incidents, public breach catalog entries, and official security advisories. See what happened, what was affected, and what defenders can do.</p><p id="status">Loading the bundled snapshot…</p></header>
+<section aria-label="Filter records" class="filters"><label>Search<input id="search" type="search" placeholder="Company, country, or keyword"></label><label>Record type<select id="type"><option value="">All records</option><option value="incident">Confirmed incidents</option><option value="catalog">Public breach catalog</option><option value="advisory">Official advisories</option></select></label></section>
+<p id="n" aria-live="polite"></p><ul id="records" aria-label="Incident and advisory records"></ul>
+<noscript>Enable JavaScript to browse the bundled records, or open data/incidents.json to read the curated incidents.</noscript>
+<footer>Coverage depends on the listed public sources. Not a complete list of global incidents or a real-time alerting service. Official advisories are not automatically treated as confirmed incidents. Breach catalog data: <a href="https://haveibeenpwned.com/">Have I Been Pwned</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Entries have been filtered and reformatted.</footer></main>
+<script src="data/snapshot.js"></script><script src="app.js"></script></body></html>
