@@ -1,5 +1,7 @@
 # Cyber Incident Watch
 
+**[Open the live demo](https://alihadi-11.github.io/cyber-incident-watch/)**
+
 A mobile-friendly dashboard for confirmed cyber incidents, public breach catalog entries, and government advisories. It is a starting point for research, not an exhaustive global feed or a real-time warning service.
 
 | Record | How it gets here | Meaning of the dates |
